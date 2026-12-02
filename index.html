@@ -23,7 +23,6 @@
   --sky:#2f9bff;  --sky-l:#e8f3ff;
   --yellow:#ffc933; --yellow-l:#fff6e0;
   --coral:#ff6b5a; --coral-l:#ffefec;
-  --line-g:#06c755;
   /* shape */
   --r-s:12px; --r:16px; --r-l:22px; --r-xl:28px;
   --sh-s:0 1px 2px rgba(16,23,34,.05);
@@ -45,7 +44,6 @@ img{max-width:100%;display:block}
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
 .read{max-width:var(--read);margin:0 auto}
 section{padding:56px 0;position:relative}
-.sample-note{background:var(--yellow-l);color:#8a6400;text-align:center;padding:9px 14px;font-size:.72rem;font-weight:700;line-height:1.6}
 
 /* ---- common parts ---- */
 .eyebrow{display:inline-block;font-family:"Outfit",sans-serif;font-weight:800;letter-spacing:.14em;color:var(--green);font-size:.72rem;text-transform:uppercase;margin-bottom:8px}
@@ -59,13 +57,11 @@ section{padding:56px 0;position:relative}
   transition:transform .2s ease, box-shadow .2s ease;width:100%;
 }
 .btn:active{transform:translateY(1px)}
-.btn.line{background:var(--line-g);box-shadow:0 2px 4px rgba(6,199,85,.18), 0 12px 22px -10px rgba(6,199,85,.6)}
 .btn.ghost{background:#fff;color:var(--green-d);border:2px solid #cfeadd;box-shadow:var(--sh-s)}
 .tag{display:inline-flex;align-items:center;gap:6px;background:var(--green-l);color:var(--green-d);font-weight:700;font-size:.76rem;padding:6px 12px;border-radius:999px;line-height:1.5}
 .tag.sky{background:var(--sky-l);color:#1b6fc4}
 .tag.yellow{background:var(--yellow-l);color:#a8730a}
 .card{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh);padding:22px}
-.ph-flag{display:inline-block;font-size:.6rem;background:var(--yellow-l);color:#a8730a;border-radius:5px;padding:1px 6px;font-weight:700;vertical-align:middle}
 
 /* ---- header ---- */
 header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.25s}
@@ -148,17 +144,11 @@ header.scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px -8px rgba(
 .mv-cta{margin:26px auto 0;max-width:380px;display:flex;flex-direction:column;gap:10px}
 .mv-micro{text-align:center;font-size:.74rem;color:var(--mute);margin-top:12px;font-weight:700}
 /* 数値バッジ */
-.mv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:26px auto 0;max-width:420px}
+.mv-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:26px auto 0;max-width:300px}
 .mv-stats .s{background:#fff;border:1px solid var(--line);border-radius:var(--r-s);padding:11px 4px;text-align:center;box-shadow:var(--sh-s)}
 .mv-stats .num{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.15rem;color:var(--green-d);line-height:1.1}
 .mv-stats .num small{font-size:.62rem}
 .mv-stats .lbl{font-size:.6rem;color:var(--sub);margin-top:3px;font-weight:700;line-height:1.4}
-
-/* ---- trust strip ---- */
-.trust{background:var(--bg2);padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.trust-in{display:flex;gap:10px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-.trust-in::-webkit-scrollbar{display:none}
-.trust-in .t{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.74rem;font-weight:700;color:var(--sub);box-shadow:var(--sh-s)}
 
 /* ---- 3 points ---- */
 .points{background:#fff}
@@ -220,13 +210,12 @@ header.scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px -8px rgba(
 .cmp-row .v.new{background:#f4fcf7;color:var(--green-d);font-weight:800}
 .cmp-row .v .lb{display:block;font-family:"Outfit",sans-serif;font-size:.6rem;letter-spacing:.08em;color:var(--mute);font-weight:800;margin-bottom:3px}
 .cmp-row .v.new .lb{color:var(--green)}
-.supervise{margin:20px auto 0;background:var(--yellow-l);border:1px dashed #e7cf8a;border-radius:var(--r);padding:14px 16px;font-size:.78rem;color:#7a6220;line-height:1.7}
 
 /* ---- steps ---- */
 .steps{background:var(--bg2)}
 .step-row{display:flex;flex-direction:column;gap:10px;margin-top:26px}
 .step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:13px;align-items:flex-start;box-shadow:var(--sh-s)}
-.step .stno{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;font-family:"Outfit",sans-serif;font-weight:800;display:grid;place-items:center;font-size:.9rem;box-shadow:0 6px 12px -6px rgba(14,143,78,.9)}
+.step .timing{flex:none;padding:5px 10px;border-radius:10px;background:var(--green-d);color:#fff;font-weight:800;font-size:.78rem;line-height:1.6;white-space:nowrap}
 .step h3{font-size:.98rem;margin-bottom:3px}
 .step p{font-size:.82rem;color:var(--sub);line-height:1.7}
 .week{margin:24px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:20px;box-shadow:var(--sh-s)}
@@ -247,22 +236,7 @@ header.scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px -8px rgba(
 .voice{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-l);padding:20px}
 .voice .stars{color:#ffb703;letter-spacing:2px;font-size:.9rem}
 .voice blockquote{font-size:.9rem;font-weight:600;margin:9px 0 14px;line-height:1.85}
-.voice .who{display:flex;align-items:center;gap:10px}
-.voice .av{width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;font-weight:800;font-family:"Outfit",sans-serif;font-size:.9rem;flex:0 0 auto}
-.voice .who b{font-size:.84rem}
-.voice .who small{color:var(--mute);font-size:.7rem;display:block}
-
-/* ---- coaches ---- */
-.teachers{background:var(--bg2)}
-.hire{margin:22px auto 0;text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:20px;box-shadow:var(--sh-s)}
-.hire .big{font-size:1.3rem;font-weight:900;font-family:"Zen Maru Gothic",sans-serif;color:var(--green-d)}
-.hire p{color:var(--sub);font-size:.82rem;margin-top:6px;line-height:1.7}
-.teach-grid{display:flex;flex-direction:column;gap:10px;margin-top:16px}
-.teacher{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:13px;align-items:flex-start;box-shadow:var(--sh-s)}
-.teacher .ph{width:52px;height:52px;flex:0 0 auto;border-radius:14px;background:var(--green-l);display:grid;place-items:center;color:var(--green-d);font-size:1.3rem;font-weight:800;font-family:"Outfit",sans-serif}
-.teacher h3{font-size:.96rem}
-.teacher .role{color:var(--green);font-weight:800;font-size:.7rem;margin:1px 0 5px;font-family:"Outfit",sans-serif;letter-spacing:.05em}
-.teacher p{font-size:.8rem;color:var(--sub);line-height:1.7}
+.voice .who{font-size:.84rem;font-weight:700}
 
 /* ---- pricing ---- */
 .pricing{background:#fff}
@@ -273,20 +247,12 @@ header.scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px -8px rgba(
 .plan h3{font-size:1.05rem;text-align:center}
 .plan .price{font-family:"Outfit",sans-serif;font-weight:800;font-size:2rem;color:var(--ink);margin:6px 0 0;text-align:center;line-height:1.1}
 .plan .price small{font-size:.72rem;color:var(--sub);font-weight:700;font-family:"Noto Sans JP",sans-serif}
+.plan .per-lesson{margin-top:6px;text-align:center;color:var(--sub);font-size:.82rem}
 .plan ul{list-style:none;margin:16px 0 0}
 .plan ul li{padding:7px 0 7px 24px;position:relative;font-size:.85rem;color:#3c4552;line-height:1.7}
 .plan ul li::before{content:"✓";position:absolute;left:0;top:7px;color:var(--green);font-weight:900}
 .enroll{margin:14px auto 0;display:flex;flex-direction:column;gap:6px;background:var(--bg2);border-radius:var(--r);padding:14px 16px;font-size:.82rem}
 .enroll b{color:var(--green-d)}
-.cost-note{margin:14px auto 0;font-size:.74rem;color:var(--mute);text-align:center;line-height:1.7}
-.cost-compare{margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:20px;box-shadow:var(--sh-s)}
-.cost-compare h4{text-align:center;margin-bottom:14px;font-size:.94rem}
-.bar{margin:10px 0}
-.bar .bl{font-size:.76rem;font-weight:800;color:var(--sub);margin-bottom:4px;display:block}
-.bar .track{background:#eef2f6;border-radius:8px;overflow:hidden;height:24px}
-.bar .fill{height:100%;background:var(--green);display:flex;align-items:center;justify-content:flex-end;padding-right:9px;color:#fff;font-weight:800;font-size:.7rem}
-.bar .fill.alt{background:#c7cfd8;color:#48525e}
-
 /* ---- faq ---- */
 .faq{background:var(--bg2)}
 .faq-list{margin:24px auto 0}
@@ -303,14 +269,11 @@ details .body{padding:0 18px 16px 46px;color:var(--sub);font-size:.83rem;line-he
 .final .eyebrow{color:rgba(255,255,255,.85)}
 .final h2{font-size:1.6rem;color:#fff}
 .final p{margin:12px auto 0;font-size:.92rem;opacity:.95;max-width:420px}
-.gift{display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.32);border-radius:var(--r);padding:13px 16px;margin:20px auto 0;font-weight:800;font-size:.84rem;max-width:400px;line-height:1.6}
 .final-steps{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0 22px}
 .final-steps .s{background:rgba(255,255,255,.16);border-radius:10px;padding:9px 12px;font-weight:800;font-size:.76rem}
 .final-steps .arw{opacity:.7;font-size:.9rem}
 .final .btns{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:0 auto}
 .final .btn{background:#fff;color:var(--green-d);box-shadow:0 12px 26px -12px rgba(0,0,0,.5)}
-.final .btn.line{background:var(--line-g);color:#fff}
-.risk{margin-top:16px;font-size:.76rem;opacity:.95;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-weight:700}
 
 /* ---- footer ---- */
 footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
@@ -321,9 +284,7 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
 
 /* ---- sticky cta（スマホ主体なので常時表示） ---- */
 .sticky{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 -4px 20px -6px rgba(16,23,34,.22);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:90;border-top:1px solid var(--line)}
-.sticky a{flex:1;text-align:center;padding:13px 6px;border-radius:12px;font-weight:900;font-size:.86rem;font-family:"Zen Maru Gothic",sans-serif}
-.sticky .l{background:var(--line-g);color:#fff}
-.sticky .f{background:var(--green);color:#fff}
+.sticky a{flex:1;text-align:center;padding:13px 6px;border-radius:12px;background:var(--green);color:#fff;font-weight:900;font-size:.86rem;font-family:"Zen Maru Gothic",sans-serif}
 
 .reveal{opacity:0;transform:translateY(20px);transition:.65s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
@@ -366,11 +327,10 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
   .mv-cta{flex-direction:row;margin-left:0;max-width:none}
   .mv-cta .btn{flex:0 0 auto}
   .mv-micro{text-align:left}
-  .mv-stats{margin-left:0;max-width:460px;gap:10px}
+  .mv-stats{margin-left:0;gap:10px}
   .mv-stats .num{font-size:1.5rem}
   .mv-stats .lbl{font-size:.68rem}
 
-  .trust-in{justify-content:center;flex-wrap:wrap;overflow:visible}
   .point-list{flex-direction:row;gap:18px}
   .point{flex-direction:column;flex:1}
   .point .pic{width:100%;height:150px;flex:none}
@@ -388,11 +348,8 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
   .change-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .change{flex-direction:column;text-align:center;align-items:center}
   .voices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  .teach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .teacher{flex-direction:column;text-align:center;align-items:center}
   .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:780px;margin-left:auto;margin-right:auto}
   .enroll{flex-direction:row;justify-content:space-between;max-width:780px}
-  .cost-compare,.cost-note{max-width:780px}
   .final h2{font-size:2.2rem}
   .final .btns{flex-direction:row;max-width:none;justify-content:center}
   .final-steps .s{font-size:.86rem;padding:11px 18px}
@@ -422,7 +379,6 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
 </style>
 </head>
 <body>
-<!--<div class="sample-note">※ 本ページはサンプル（構成案）です。数値・写真・実績・料金等は確定情報に差し替えてご利用ください。写真はイメージです。</div>-->
 
 <header id="top">
   <div class="wrap nav">
@@ -433,7 +389,7 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
       <a href="#steps">学びの流れ</a>
       <a href="#price">料金</a>
       <a href="#faq">Q&amp;A</a>
-      <a href="#cta" class="nav-cta">無料体験に申し込む</a>
+      <a href="https://forms.gle/tnuSTuzjxm5eZcZx8" class="nav-cta">無料体験に申し込む</a>
     </nav>
     <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
@@ -447,7 +403,7 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
   <a href="#steps">学びの流れ</a>
   <a href="#price">料金プラン</a>
   <a href="#faq">よくある質問</a>
-  <a href="#cta" class="btn line">無料体験に申し込む</a>
+  <a href="https://forms.gle/tnuSTuzjxm5eZcZx8" class="btn">無料体験に申し込む</a>
 </nav>
 
 <!-- ============ MV（最重要） ============ -->
@@ -525,15 +481,12 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
 
     <div class="mv-actions">
       <div class="mv-stats">
-        <div class="s"><div class="num">97<small>%</small></div><div class="lbl">継続率</div></div>
-        <div class="s"><div class="num">1,200<small>名</small></div><div class="lbl">累計生徒</div></div>
-        <div class="s"><div class="num">98<small>%</small></div><div class="lbl">体験満足度</div></div>
-        <div class="s"><div class="num">4.9</div><div class="lbl">保護者評価</div></div>
+        <div class="s"><div class="num">98<small>%</small></div><div class="lbl">継続率</div></div>
+        <div class="s"><div class="num">94<small>%</small></div><div class="lbl">体験満足度</div></div>
       </div>
-      <p class="mv-micro" style="margin-top:8px"><span class="ph-flag">要数値</span> 上記4項目は確定値に差し替え</p>
       <p class="mv-micro">✅ 勧誘は一切なし ／ かんたん30秒で申込 ／ ご都合の良い日程で</p>
       <div class="mv-cta">
-        <a href="#cta" class="btn line">まずは無料体験に申し込む</a>
+        <a href="https://forms.gle/tnuSTuzjxm5eZcZx8" class="btn">無料体験に申し込む</a>
         <a href="#feature" class="btn ghost">3分でわかる特長を見る</a>
       </div>
       <p class="mv-disclaimer">※ 本サービスはMinecraftの公式製品・サービスではございません。MojangまたはMicrosoftから承認を受けておらず、関連性もありません。</p>
@@ -541,17 +494,6 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
     </div>
   </div>
 </section>
-
-<!-- ============ TRUST ============ -->
-<div class="trust reveal">
-  <div class="wrap trust-in">
-    <span class="t">🏆 メディア掲載実績</span>
-    <span class="t">👨‍👩‍👧 保護者満足度 高評価</span>
-    <span class="t">🌐 全国・海外に生徒</span>
-    <span class="t">🏝 沖縄キャンプ開催</span>
-    <span class="t" style="color:#a8730a">※ 実績・数値は確定後に差し替え</span>
-  </div>
-</div>
 
 <!-- ============ 3 POINTS（英語×マイクラを具体化） ============ -->
 <section class="points" id="feature">
@@ -563,27 +505,27 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
     </div>
     <div class="point-list">
       <div class="point reveal">
-        <div class="pic"><img src="https://images.unsplash.com/photo-1603695762547-fba8b88ac8ad?q=80&w=600&auto=format&fit=crop" alt="ノートPCに向かって手を挙げ、英語で発言する子ども" loading="lazy" width="600" height="400"></div>
+        <div class="pic"><img src="images/feature-lesson.jpg" alt="マインクラフトの画面を見ながらオンラインで講師と話す子ども" loading="lazy" width="1600" height="900"></div>
         <div>
           <div class="no en">POINT 01</div>
           <h3>ゲームで4技能の土台をつくる</h3>
-          <p>Minecraftのミッションを通じて、聞く・話す・読む・書くを自然に反復。楽しいから続く、続くから伸びる設計です。</p>
+          <p>マインクラフトを通じて、聞く・話す・読む・書くを自然に反復。楽しいから続く、続くから伸びる設計です。</p>
         </div>
       </div>
       <div class="point reveal">
-        <div class="pic"><img src="https://images.unsplash.com/photo-1611623516688-c47bb8d43311?q=80&w=600&auto=format&fit=crop" alt="オンラインで仲間とつながる子ども" loading="lazy" width="600" height="400"></div>
+        <div class="pic"><img src="images/feature-freetime.jpg" alt="ヘッドセットをつけてゲームを楽しむ3人の子ども" loading="lazy" width="1536" height="1024"></div>
         <div>
           <div class="no en">POINT 02</div>
-          <h3>授業だけで終わらない毎日</h3>
-          <p>週1回のフリータイムでは、生徒同士が英語だけでゲーム。常時つながれるコミュニティで、英語が日常になります。</p>
+          <h3>レッスンだけで終わらない</h3>
+          <p>週末のフリータイムは、生徒同士が英語だけでゲーム。覚えた英語を、すぐに"使う"場があります。</p>
         </div>
       </div>
       <div class="point reveal">
-        <div class="pic"><img src="https://images.unsplash.com/photo-1608106055806-e892769d2e5a?q=80&w=600&auto=format&fit=crop" alt="タブレットで楽しそうに学ぶ子ども" loading="lazy" width="600" height="400"></div>
+        <div class="pic"><img src="images/feature-camp.jpg" alt="海辺でタブレットを囲む3人の子ども" loading="lazy" width="1672" height="941"></div>
         <div>
           <div class="no en">POINT 03</div>
-          <h3>全国・海外に仲間ができる</h3>
-          <p>半年に一度の沖縄プレミアムキャンプでリアルに出会える。「世界中に友達がいる」未来を本当に実現します。</p>
+          <h3>沖縄キャンプで、仲間に会える</h3>
+          <p>半年に一度の沖縄プレミアムキャンプで、画面越しの仲間とリアルに出会えます。初めて会うのに、もう友達。そんな出会いが待っています。</p>
         </div>
       </div>
     </div>
@@ -622,13 +564,13 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
   <div class="wrap">
     <div class="read" style="text-align:center">
       <span class="eyebrow">Worry</span>
-      <h2 class="sec-title">こんなお悩み、<br>ありませんか？</h2>
+      <h2 class="sec-title">「うちの子、このままで大丈夫？」</h2>
     </div>
     <div class="worry-grid read">
-      <div class="worry"><span class="ic">😕</span><div><b>通わせているけど、効果が見えない</b><small>週1回のレッスンだけでは、英語を使う量がどうしても足りない。</small></div></div>
-      <div class="worry"><span class="ic">🎮</span><div><b>ゲームばかりで、将来が少し心配</b><small>大好きなゲームを、そのまま「学び」に変えられたら…。</small></div></div>
-      <div class="worry"><span class="ic">🙍</span><div><b>自信がなく、受け身な子になってきた</b><small>「やってみたい」と自分から動ける子になってほしい。</small></div></div>
-      <div class="worry"><span class="ic">🚗</span><div><b>送り迎えや時間のやりくりが大変</b><small>習い事を増やしたいけれど、親の負担も限界。</small></div></div>
+      <div class="worry"><span class="ic">😕</span><div><b>英会話に通わせているけど、楽しそうじゃない</b><small>話すのは、先生に聞かれたときだけ。「今日なにした？」と聞いても「別に」。</small></div></div>
+      <div class="worry"><span class="ic">🎮</span><div><b>ゲームばかりで、将来が少し心配</b><small>取り上げるのも違う気がする。でも、このままでいいのかな…。</small></div></div>
+      <div class="worry"><span class="ic">💬</span><div><b>間違えるのが怖くて、英語を話そうとしない</b><small>分かっているはずなのに、「合ってるかな」と考えているうちに黙ってしまう。</small></div></div>
+      <div class="worry"><span class="ic">🚗</span><div><b>習い事を増やしてあげたいけど、送り迎えが限界</b><small>共働きで、これ以上送迎する時間を作るのが難しい。</small></div></div>
     </div>
     <p class="bridge">その悩み、<span class="hl">「英語を使う環境ごと」</span><br>変えれば解決できます。</p>
   </div>
@@ -639,16 +581,15 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
   <div class="wrap">
     <div class="read" style="text-align:center">
       <span class="eyebrow">Solution</span>
-      <h2 class="sec-title">留学しなくても、<br>“英語漬け”の毎日が手に入る。</h2>
-      <p class="sec-lead">英語が伸びる子には、共通点があります。それは才能ではなく「英語に触れる量」でした。</p>
+      <h2 class="sec-title">好きなゲームが、<br>英語を話す理由になる。</h2>
+      <p class="sec-lead">英語が伸びる子の共通点は、才能ではなく「英語を口にした回数」。<br>NGCでは週1回のレッスンに加えて、休日も仲間とマインクラフトをしながら英語で話す時間があります。</p>
     </div>
     <div class="fact read">
-      <p class="big">英語が伸びる子は、<em>英語を話す量・触れる量が圧倒的に多い。</em><br>NGCは、その“量”を生み出す環境を丸ごと提供します。</p>
+      <p class="big">「勉強だから話す」のではなく、<em>「一緒に遊びたいから話す」。</em><br>夢中で遊ぶうちに、英語を口にする回数が自然と増えていきます。</p>
     </div>
 
+    <p class="sec-lead">英語が伸びる子は、<strong>英語を話す量・触れる量が圧倒的に多い。</strong><br>NGCは、その“量”を生み出す環境を丸ごと提供します。</p>
     <div class="cmp" id="cmpList"></div>
-
-    <div class="supervise read">🔬 <b>教育的根拠・監修：</b>（要確認）連携する教育機関・専門家・第二言語習得理論に基づく設計であることをここに明示します。※科学的根拠の明示は、保護者の納得度を大きく高めます。</div>
   </div>
 </section>
 
@@ -656,11 +597,28 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
 <section class="steps" id="steps">
   <div class="wrap">
     <div class="read" style="text-align:center">
-      <span class="eyebrow">Curriculum</span>
-      <h2 class="sec-title">入会後の“続けられる”<br>学習ステップ</h2>
-      <p class="sec-lead">何を、どんな順番で学ぶのか。ゴールまでの道のりが見えるから、安心して続けられます。</p>
+      <span class="eyebrow">PROGRAM</span>
+      <h2 class="sec-title">楽しいから、自然と続いていく。</h2>
+      <p class="sec-lead">何をして、どう続けていくのか。<br>NGCでの過ごし方です。</p>
     </div>
-    <div class="step-row" id="stepRow"></div>
+    <div class="step-row" id="stepRow">
+      <div class="step reveal">
+        <span class="timing">入会したら</span>
+        <div><h3>おうちから参加する</h3><p>マイクとPCかタブレットがあれば、自宅からすぐに参加できます。</p></div>
+      </div>
+      <div class="step reveal">
+        <span class="timing">毎週</span>
+        <div><h3>Minecraftの中で、英語を話す</h3><p>大好きなゲームで遊びながら、楽しく英語で話せる時間です。</p></div>
+      </div>
+      <div class="step reveal">
+        <span class="timing">休日</span>
+        <div><h3>仲間と英語で遊ぶ</h3><p>休日のフリータイムで、レッスンで覚えた英語を仲間と使ってみます。</p></div>
+      </div>
+      <div class="step reveal">
+        <span class="timing">年2回</span>
+        <div><h3>沖縄で、仲間に会いに行く</h3><p>画面越しに一緒に遊んできた仲間と、沖縄のキャンプでリアルに会えます。</p></div>
+      </div>
+    </div>
     <div class="week read">
       <h4>ある1週間のイメージ</h4>
       <div class="week-grid">
@@ -678,40 +636,24 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
     <div class="read" style="text-align:center">
       <span class="eyebrow">Change</span>
       <h2 class="sec-title">半年後、子どもはこう変わる。</h2>
+      <p class="sec-lead">楽しく続けるうちに、こんな変化が見えてくる。</p>
     </div>
     <div class="change-grid">
-      <div class="change reveal"><span class="emo">✨</span><div><h3>自分から学ぶように</h3><p>誰かに言われなくても、自分から英語に向かう「自律性」が育ちます。</p></div></div>
-      <div class="change reveal"><span class="emo">✈️</span><div><h3>世界へ目を向ける</h3><p>「留学してみたい！」と、自分から世界に興味を持つ「視野」が広がります。</p></div></div>
-      <div class="change reveal"><span class="emo">🚀</span><div><h3>挑戦できる子に</h3><p>自信をつけ、新しいことへ自発的に挑戦する「自己肯定感」が高まります。</p></div></div>
+      <div class="change reveal"><span class="emo">✨</span><div><h3>英語が「好き」になる</h3><p>大好きなマイクラが、そのまま英語の時間に。「次はいつ？」と自分から聞くように。</p></div></div>
+      <div class="change reveal"><span class="emo">🤝</span><div><h3>日本中に友達ができる</h3><p>初めて会うのに、もう友達。学校とは違う、もうひとつの居場所ができる。</p></div></div>
+      <div class="change reveal"><span class="emo">🗣️</span><div><h3>間違いを気にせず話せる</h3><p>「合ってるかな」より、「伝えたい」が先に立つように。</p></div></div>
     </div>
     <div class="voices">
       <div class="voice reveal">
         <div class="stars">★★★★★</div>
-        <blockquote>「英語が嫌いだった息子が、今では自分からゲームの中で英語を話しています。“留学したい”と言い出したのには驚きました。」</blockquote>
-        <div class="who"><span class="av">M</span><div><b>小5男子の保護者さま</b><small>※ 掲載用の声は確定後に差し替え</small></div></div>
+        <blockquote>「ゲームばかりで心配していましたが、今はその時間が英語の時間になっています。苦手だった英語を、今では自分から続けたがっています。」</blockquote>
+        <p class="who">小4男子の保護者さま</p>
       </div>
       <div class="voice reveal">
         <div class="stars">★★★★★</div>
-        <blockquote>「送り迎えがいらないのが本当に助かります。オンラインなのに、全国に友達ができて毎日楽しそう。続けられているのが何よりです。」</blockquote>
-        <div class="who"><span class="av">K</span><div><b>小4女子の保護者さま</b><small>※ 掲載用の声は確定後に差し替え</small></div></div>
+        <blockquote>「送り迎えがいらないのが本当に助かります。学校以外に友達ができて毎日楽しそう。続けられているのが何よりです。」</blockquote>
+        <p class="who">小3女子の保護者さま</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ COACHES ============ -->
-<section class="teachers" id="teachers">
-  <div class="wrap">
-    <div class="read" style="text-align:center">
-      <span class="eyebrow">Coaches</span>
-      <h2 class="sec-title">教えるのは、<br>選ばれたコーチたち</h2>
-      <p class="sec-lead">「誰が教えてくれるのか」は、いちばん気になるところ。だからこそ、人柄も実力も見えるようにしています。</p>
-    </div>
-    <div class="hire read"><p class="big">採用率 5% <span class="ph-flag">要数値</span></p><p>英語力・子どもへの関わり方・Minecraft経験を重視した、厳しい基準をクリアしたコーチだけが在籍します。</p></div>
-    <div class="teach-grid">
-      <div class="teacher reveal"><span class="ph">A</span><div><h3>コーチA（仮）</h3><div class="role">BILINGUAL COACH</div><p>海外在住経験あり。ゲームと英語の両方を愛する、子どもの「好き」を伸ばすのが得意なコーチ。</p></div></div>
-      <div class="teacher reveal"><span class="ph">B</span><div><h3>コーチB（仮）</h3><div class="role">BILINGUAL COACH</div><p>元英語講師。一人ひとりのペースに合わせた声かけで、内気な子も自然と話せるように。</p></div></div>
-      <div class="teacher reveal"><span class="ph">R</span><div><h3>代表（仮）</h3><div class="role">FOUNDER</div><p>「留学しなくても、世界とつながれる環境を」——NGCを立ち上げた想いをここに掲載します。</p></div></div>
     </div>
   </div>
 </section>
@@ -721,41 +663,35 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
   <div class="wrap">
     <div class="read" style="text-align:center">
       <span class="eyebrow">Price</span>
-      <h2 class="sec-title">わかりやすい料金プラン</h2>
-      <p class="sec-lead">授業・フリータイム・コミュニティ、すべて込み。習い事以上・留学未満のコスパで“英語漬け”が手に入ります。</p>
+      <h2 class="sec-title">続けやすい、シンプルな料金。</h2>
+      <p class="sec-lead">レッスンもフリータイムも、すべて月額に含まれています。</p>
     </div>
     <div class="price-grid">
       <div class="plan reveal">
         <h3>週1回コース</h3>
-        <div class="price">19,800<small>円/月（税込）</small></div>
+        <div class="price">14,800<small>円／月（税込）</small></div>
+        <p class="per-lesson">1回あたり約3,700円</p>
         <ul>
           <li>週1回の英語レッスン</li>
-          <li>週1回のフリータイム参加</li>
+          <li>フリータイム参加</li>
           <li>コミュニティ参加</li>
-          <li>沖縄キャンプ参加権（費用別途）</li>
+          <li>沖縄キャンプ参加権（年2回・費用別途）</li>
         </ul>
       </div>
       <div class="plan pop reveal">
-        <span class="ribbon">いちばん人気</span>
+        <span class="ribbon">おすすめ</span>
         <h3>週2回コース</h3>
-        <div class="price">24,800<small>円/月（税込）</small></div>
+        <div class="price">19,800<small>円／月（税込）</small></div>
+        <p class="per-lesson">1回あたり約2,500円</p>
         <ul>
           <li>週2回の英語レッスン</li>
           <li>フリータイム参加</li>
           <li>コミュニティ参加</li>
-          <li>沖縄キャンプ参加権（費用別途）</li>
+          <li>沖縄キャンプ参加権（年2回・費用別途）</li>
         </ul>
       </div>
     </div>
     <div class="enroll"><span>入会金：<b>4,980円（税込）</b></span><span>料金に含むもの：<b>授業・フリータイム・コミュニティ参加</b></span></div>
-    <p class="cost-note">※ 沖縄キャンプは別途費用。教材・Minecraft等の必要環境は「Q&amp;A」をご確認ください。（費用の有無は確定後に明示）</p>
-    <div class="cost-compare reveal">
-      <h4>他の選択肢との“英語に触れる量”イメージ</h4>
-      <div class="bar"><span class="bl">NGC</span><div class="track"><div class="fill" style="width:92%">授業＋日常</div></div></div>
-      <div class="bar"><span class="bl">一般的な英会話</span><div class="track"><div class="fill alt" style="width:32%">週1レッスン</div></div></div>
-      <div class="bar"><span class="bl">短期留学</span><div class="track"><div class="fill alt" style="width:70%">期間限定・高額</div></div></div>
-      <p class="cost-note" style="margin-top:8px">※ イメージ図。数値は確定情報に差し替え。</p>
-    </div>
   </div>
 </section>
 
@@ -766,7 +702,62 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
       <span class="eyebrow">FAQ</span>
       <h2 class="sec-title">よくあるご質問</h2>
     </div>
-    <div class="faq-list read" id="faqList"></div>
+    <div class="faq-list read" id="faqList">
+      <details>
+        <summary>Minecraftは別途購入が必要ですか？</summary>
+        <div class="body">
+          <p>はい、別途購入が必要になります。</p>
+          <p>必要な場合はバージョンや購入方法をご案内します。体験時に必要なものは事前にお伝えするのでご安心ください。</p>
+        </div>
+      </details>
+      <details>
+        <summary>ゲームばかりで、本当に英語が身につくのですか？</summary>
+        <div class="body">
+          <p>はい、“英語を使う必然性”があるからこそ、自然に身につきます。</p>
+          <p>Next Global Clubでは、ただ遊ぶのではなく「英語を使ってゲームを進める」ことが目的です。</p>
+          <p>講師や仲間とのやりとりはすべて英語で行われ、自然な会話・指示・議論の中で「聞く・話す・伝える」が繰り返されます。</p>
+          <p>また、好きなことだからこそ継続しやすく、自分から学びに向かう姿勢が育つのも大きな特徴です。</p>
+        </div>
+      </details>
+      <details>
+        <summary>英語がまったくできなくても参加できますか？</summary>
+        <div class="body">
+          <p>もちろん大丈夫です！</p>
+          <p>初心者のお子さま向けに、日本語でのサポートや段階的にレベルアップできるプログラムを用意しています。</p>
+          <p>英語が“怖い”ではなく、“楽しい・通じた！”と感じられる体験からスタートできます。</p>
+        </div>
+      </details>
+      <details>
+        <summary>子どもが人見知りなのですが、ついていけるか心配です。</summary>
+        <div class="body">
+          <p>小さな成功体験を積み重ねられるよう、丁寧にフォローします。</p>
+          <p>最初の参加時には発言の機会を調整したり、無理に発言を求めず、自然と溶け込めるような設計にしています。</p>
+          <p>人見知りのお子さまでも、自分のペースでチームに関わり、自信を持てるようになります。</p>
+        </div>
+      </details>
+      <details>
+        <summary>保護者が付き添う必要はありますか？</summary>
+        <div class="body">
+          <p>基本的に保護者の付き添いは必要ありません。</p>
+          <p>オンラインでの進行はスタッフと講師が全面サポートするため、安心してお任せいただけます。</p>
+          <p>ただし、初回参加時など希望があれば、保護者が見学することも可能です。</p>
+        </div>
+      </details>
+      <details>
+        <summary>PCや通信環境は必要ですか？</summary>
+        <div class="body">
+          <p>はい、オンラインで参加するため、PCまたはタブレットと安定したインターネット環境をご用意ください。</p>
+          <p>必要なスペックや推奨環境については、事前にご案内いたします。</p>
+        </div>
+      </details>
+      <details>
+        <summary>途中でやめたくなった場合はどうなりますか？</summary>
+        <div class="body">
+          <p>月単位でコース変更・退会が可能です。</p>
+          <p>無理に続けるのではなく、「楽しく学べる状態」を大切にサポートいたします。</p>
+        </div>
+      </details>
+    </div>
   </div>
 </section>
 
@@ -776,17 +767,14 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
     <span class="eyebrow">Free Trial</span>
     <h2>まずは、無料体験授業へ。</h2>
     <p>お子さまが英語を話す瞬間を、その目でご覧ください。オンラインなので、ご自宅からかんたんに参加できます。</p>
-    <div class="gift">🎁 体験参加で「英語ゲーム攻略フレーズ30選」をプレゼント（要検討）</div>
     <div class="final-steps">
       <span class="s">① かんたん申込</span><span class="arw">→</span>
       <span class="s">② 日程を調整</span><span class="arw">→</span>
       <span class="s">③ 無料で体験</span>
     </div>
     <div class="btns">
-      <a href="#" class="btn line">LINEで無料体験を申し込む</a>
-      <a href="#" class="btn">フォームで申し込む</a>
+      <a href="https://forms.gle/tnuSTuzjxm5eZcZx8" class="btn">無料体験に申し込む</a>
     </div>
-    <div class="risk"><span>✅ 無料</span><span>✅ しつこい勧誘なし</span><span>✅ いつでも退会OK</span></div>
   </div>
 </section>
 
@@ -798,15 +786,18 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
         <p style="margin-top:12px;color:#6c7b8e">Minecraftで学ぶ、小学生のためのオンライン英語スクール。ゲームの時間を、英語の時間に。</p>
       </div>
       <div><h4>サービス</h4><a href="#feature">特長</a><a href="#steps">学びの流れ</a><a href="#price">料金プラン</a><a href="#faq">よくある質問</a></div>
-      <div><h4>お問い合わせ</h4><a href="#cta">無料体験に申し込む</a><a href="#cta">公式LINE</a><a href="#">運営会社（仮）</a><a href="#">特定商取引法に基づく表記</a></div>
+      <div>
+        <h4>お問い合わせ</h4>
+        <a href="https://forms.gle/tnuSTuzjxm5eZcZx8">無料体験に申し込む</a>
+        <a href="https://x-anchor.net/">運営会社：株式会社X Anchor</a>
+      </div>
     </div>
-    <div class="foot-note">Next Global Club（仮）／運営会社名・住所・問い合わせ先はこちらに記載します。© Next Global Club. 本ページはサンプルです。写真はイメージ（Unsplash）であり、確定素材に差し替えてご利用ください。</div>
+    <div class="foot-note">© Next Global Club.</div>
   </div>
 </footer>
 
 <div class="sticky">
-  <a href="#cta" class="l">LINEで無料体験</a>
-  <a href="#cta" class="f">フォームで申込</a>
+  <a href="https://forms.gle/tnuSTuzjxm5eZcZx8">無料体験に申し込む</a>
 </div>
 
 <script>
@@ -846,28 +837,6 @@ document.getElementById('cmpList').innerHTML=cmp.map(c=>`
       <div class="v new"><span class="lb">NEXT GLOBAL CLUB</span>${c.ngc}</div>
     </div>
   </div>`).join('');
-
-/* ---- ステップ ---- */
-const steps=[
-  {n:'1',t:'かんたんスタート',d:'マイクとPC/タブレットがあればOK。初日から英語のシャワーを浴びます。'},
-  {n:'2',t:'ゲームで話す',    d:'Minecraftのミッションを通じて、聞く・話すを楽しく反復します。'},
-  {n:'3',t:'仲間とつながる',  d:'フリータイムとコミュニティで、英語を使う量が一気に増えます。'},
-  {n:'4',t:'沖縄で会う',      d:'半年後、キャンプでリアルに再会。「世界に友達がいる」を実感します。'}
-];
-document.getElementById('stepRow').innerHTML=steps.map(s=>`
-  <div class="step reveal"><span class="stno">${s.n}</span><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`).join('');
-
-/* ---- FAQ ---- */
-const faqs=[
-  {q:'Minecraftは別途購入が必要ですか？',a:'（要確認）必要な場合はバージョンや購入方法をご案内します。体験時に必要なものは事前にお伝えするのでご安心ください。'},
-  {q:'英語が全くわからない子でも大丈夫ですか？',a:'大丈夫です。ゲームという「共通言語」から入るので、英語がゼロでも自然と口から出るようになります。レベルに合わせてコーチがサポートします。'},
-  {q:'どんな機材・環境が必要ですか？',a:'（要確認）PCまたはタブレット、インターネット環境、マイクがあれば参加できます。推奨スペックは体験申込後にご案内します。'},
-  {q:'途中でコースの変更・退会はできますか？',a:'（要確認）はい、月単位でコース変更・退会が可能です。無理な引き止めは一切いたしません。'},
-  {q:'沖縄キャンプは参加必須ですか？費用はかかりますか？',a:'（要確認）キャンプは希望制です。参加費用の有無・内訳はこちらに明記します。参加しなくても通常の学習は続けられます。'},
-  {q:'送り迎えは本当に不要ですか？',a:'はい。オンライン完結なので、ご自宅から参加できます。保護者さまの送り迎えの負担はありません。'}
-];
-document.getElementById('faqList').innerHTML=faqs.map(f=>`
-  <details><summary>${f.q}</summary><div class="body">${f.a}</div></details>`).join('');
 
 /* ---- reveal ---- */
 const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
