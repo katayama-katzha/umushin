@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Next Global Club｜英語×マイクラ。ゲームの時間を、英語の時間に。｜小3〜6のオンライン英語スクール</title>
+<meta name="description" content="Minecraftで学ぶ、小学3〜6年生のオンライン英語スクール。授業＋フリータイム＋コミュニティで“英語漬けの環境ごと”提供。送り迎え不要・オンライン完結。まずは無料体験へ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Next Global Club — Pattern 01 "POP" ver.2
+   設計方針：スマホファースト / 白ベース＋ポップな差し色 /
+   グラデーションを抑えたクリアな面 / モダンな影・角丸
+   ============================================================ */
+:root{
+  /* base */
+  --ink:#101722; --sub:#5d6b7d; --mute:#8a97a6;
+  --bg:#ffffff; --bg2:#f6f8fb; --line:#e8edf3;
+  /* pop accents */
+  --green:#16b364; --green-d:#0e8f4e; --green-l:#e9f9f0;
+  --sky:#2f9bff;  --sky-l:#e8f3ff;
+  --yellow:#ffc933; --yellow-l:#fff6e0;
+  --coral:#ff6b5a; --coral-l:#ffefec;
+  --line-g:#06c755;
+  /* shape */
+  --r-s:12px; --r:16px; --r-l:22px; --r-xl:28px;
+  --sh-s:0 1px 2px rgba(16,23,34,.05);
+  --sh:0 2px 6px rgba(16,23,34,.05), 0 12px 24px -10px rgba(16,23,34,.14);
+  --sh-l:0 4px 10px rgba(16,23,34,.06), 0 24px 44px -18px rgba(16,23,34,.24);
+  --maxw:1080px; --read:720px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Sans JP",sans-serif;color:var(--ink);background:var(--bg);
+  line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  font-size:15px;
+}
+h1,h2,h3,h4,.head{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif;font-weight:900;line-height:1.4}
+.en{font-family:"Outfit",sans-serif;letter-spacing:.04em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 18px}
+.read{max-width:var(--read);margin:0 auto}
+section{padding:56px 0;position:relative}
+.sample-note{background:var(--yellow-l);color:#8a6400;text-align:center;padding:9px 14px;font-size:.72rem;font-weight:700;line-height:1.6}
+
+/* ---- common parts ---- */
+.eyebrow{display:inline-block;font-family:"Outfit",sans-serif;font-weight:800;letter-spacing:.14em;color:var(--green);font-size:.72rem;text-transform:uppercase;margin-bottom:8px}
+.sec-title{font-size:1.5rem;text-align:center;letter-spacing:.01em}
+.sec-lead{text-align:center;color:var(--sub);margin:12px auto 0;font-size:.92rem;max-width:600px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:var(--green);color:#fff;font-weight:900;font-family:"Zen Maru Gothic",sans-serif;
+  padding:16px 26px;border-radius:999px;font-size:1rem;border:none;cursor:pointer;
+  box-shadow:0 2px 4px rgba(14,143,78,.18), 0 12px 22px -10px rgba(14,143,78,.55);
+  transition:transform .2s ease, box-shadow .2s ease;width:100%;
+}
+.btn:active{transform:translateY(1px)}
+.btn.line{background:var(--line-g);box-shadow:0 2px 4px rgba(6,199,85,.18), 0 12px 22px -10px rgba(6,199,85,.6)}
+.btn.ghost{background:#fff;color:var(--green-d);border:2px solid #cfeadd;box-shadow:var(--sh-s)}
+.tag{display:inline-flex;align-items:center;gap:6px;background:var(--green-l);color:var(--green-d);font-weight:700;font-size:.76rem;padding:6px 12px;border-radius:999px;line-height:1.5}
+.tag.sky{background:var(--sky-l);color:#1b6fc4}
+.tag.yellow{background:var(--yellow-l);color:#a8730a}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh);padding:22px}
+.ph-flag{display:inline-block;font-size:.6rem;background:var(--yellow-l);color:#a8730a;border-radius:5px;padding:1px 6px;font-weight:700;vertical-align:middle}
+
+/* ---- header ---- */
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:.25s}
+header.scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px -8px rgba(16,23,34,.18)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:10px 0;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:900;font-size:.98rem;font-family:"Zen Maru Gothic",sans-serif;line-height:1.25}
+.logo .mark{width:34px;height:34px;flex:0 0 auto;border-radius:9px;background:var(--green);display:grid;place-items:center;color:#fff;font-size:1rem;box-shadow:0 6px 14px -6px rgba(14,143,78,.8)}
+.logo small{display:block;font-size:.58rem;color:var(--mute);font-weight:700;letter-spacing:.02em}
+.nav-links{display:none}
+.nav-cta{display:none}
+.burger{display:flex;flex-direction:column;gap:4px;background:none;border:none;cursor:pointer;padding:8px;flex:0 0 auto}
+.burger span{width:22px;height:2.5px;background:var(--ink);border-radius:3px;transition:.3s}
+.drawer{position:fixed;inset:0 0 0 auto;width:78%;max-width:300px;background:#fff;transform:translateX(101%);transition:transform .32s cubic-bezier(.4,0,.2,1);z-index:110;padding:76px 24px 24px;box-shadow:-10px 0 40px rgba(0,0,0,.14);display:flex;flex-direction:column;gap:2px}
+.drawer.open{transform:none}
+.drawer a{padding:13px 4px;font-weight:700;border-bottom:1px solid var(--line);font-size:.95rem}
+.drawer .btn{margin-top:18px}
+.drawer-close{position:absolute;top:18px;right:18px;background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--sub);line-height:1}
+.scrim{position:fixed;inset:0;background:rgba(16,23,34,.44);opacity:0;pointer-events:none;transition:.3s;z-index:105}
+.scrim.on{opacity:1;pointer-events:auto}
+
+/* ============================================================
+   MV（最重要）
+   ============================================================ */
+.mv{padding:26px 0 40px;background:
+  radial-gradient(120% 60% at 50% -10%, #f2fbf6 0%, #ffffff 62%);
+  overflow:hidden}
+.mv-badges{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-bottom:16px}
+.mv h1{font-size:2rem;text-align:center;letter-spacing:.005em}
+.mv h1 .hl{
+  background:linear-gradient(transparent 66%, #ffe27a 66%);
+  padding:0 3px;
+}
+.mv h1 .x{color:var(--green)}
+.mv-lead{text-align:center;color:var(--sub);margin:14px auto 0;font-size:.95rem;font-weight:500;max-width:480px}
+
+/* --- 訴求軸：英語 × マイクラ の“式” --- */
+.equation{
+  display:flex;align-items:stretch;justify-content:center;gap:8px;
+  margin:22px auto 0;max-width:440px;
+}
+.eq-item{
+  flex:1;background:#fff;border:1px solid var(--line);border-radius:var(--r);
+  padding:12px 6px;text-align:center;box-shadow:var(--sh-s);
+}
+.eq-item .ic{font-size:1.5rem;line-height:1.2}
+.eq-item b{display:block;font-size:.8rem;margin-top:4px;font-family:"Zen Maru Gothic",sans-serif}
+.eq-item small{display:block;font-size:.62rem;color:var(--mute);font-weight:700}
+.eq-op{display:grid;place-items:center;font-family:"Outfit",sans-serif;font-weight:800;color:var(--mute);font-size:1.1rem;flex:0 0 14px}
+.eq-item.goal{background:var(--green-l);border-color:#cdeedd}
+.eq-item.goal b{color:var(--green-d)}
+
+/* --- MV ビジュアル：実写 ＋ 3Dブロック --- */
+.mv-visual{position:relative;margin:26px auto 30px;max-width:400px;padding:0 4px}
+.mv-photo{
+  position:relative;border-radius:var(--r-xl);overflow:hidden;z-index:1;
+  box-shadow:var(--sh-l);border:5px solid #fff;aspect-ratio:4/3;background:var(--bg2);
+}
+.mv-photo img{width:100%;height:100%;object-fit:cover}
+.mv-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 58%,rgba(0,0,0,.3));pointer-events:none}
+.mv-photo .cap{
+  position:absolute;left:14px;bottom:12px;right:74px;color:#fff;font-weight:800;font-size:.76rem;
+  z-index:2;text-shadow:0 2px 8px rgba(0,0,0,.6);display:flex;align-items:center;gap:6px;line-height:1.4;
+}
+/* 3Dブロック（アイソメトリック）— 写真の前面に置いて“ブロック感”を主役にする */
+.blk{position:absolute;z-index:3;filter:drop-shadow(0 10px 18px rgba(16,23,34,.28));animation:float 5s ease-in-out infinite}
+.blk-1{width:82px;top:-26px;left:-10px;animation-delay:.2s}
+.blk-2{width:66px;bottom:-26px;right:-6px;animation-delay:1.4s}
+.blk-3{width:46px;top:34%;right:-18px;animation-delay:2.4s;z-index:0}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+/* 吹き出し（英語で話している感） */
+.bub{
+  position:absolute;background:#fff;border-radius:14px;padding:7px 12px;
+  font-family:"Outfit",sans-serif;font-weight:800;font-size:.78rem;
+  box-shadow:var(--sh);z-index:4;white-space:nowrap;
+}
+.bub::after{content:"";position:absolute;bottom:-6px;left:16px;width:12px;height:12px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.bub-1{top:14px;right:-2px;color:var(--green-d)}
+.bub-2{top:52%;left:-12px;color:var(--sky)}
+
+.mv-cta{margin:26px auto 0;max-width:380px;display:flex;flex-direction:column;gap:10px}
+.mv-micro{text-align:center;font-size:.74rem;color:var(--mute);margin-top:12px;font-weight:700}
+/* 数値バッジ */
+.mv-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:26px auto 0;max-width:420px}
+.mv-stats .s{background:#fff;border:1px solid var(--line);border-radius:var(--r-s);padding:11px 4px;text-align:center;box-shadow:var(--sh-s)}
+.mv-stats .num{font-family:"Outfit",sans-serif;font-weight:800;font-size:1.15rem;color:var(--green-d);line-height:1.1}
+.mv-stats .num small{font-size:.62rem}
+.mv-stats .lbl{font-size:.6rem;color:var(--sub);margin-top:3px;font-weight:700;line-height:1.4}
+
+/* ---- trust strip ---- */
+.trust{background:var(--bg2);padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust-in{display:flex;gap:10px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.trust-in::-webkit-scrollbar{display:none}
+.trust-in .t{flex:0 0 auto;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:.74rem;font-weight:700;color:var(--sub);box-shadow:var(--sh-s)}
+
+/* ---- 3 points ---- */
+.points{background:#fff}
+.point-list{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.point{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:18px;box-shadow:var(--sh)}
+.point .pic{flex:0 0 84px;width:84px;height:84px;border-radius:var(--r);overflow:hidden;background:var(--bg2)}
+.point .pic img{width:100%;height:100%;object-fit:cover}
+.point .no{font-family:"Outfit",sans-serif;font-weight:800;font-size:.7rem;color:var(--green);letter-spacing:.1em}
+.point h3{font-size:1.05rem;margin:2px 0 6px}
+.point p{font-size:.84rem;color:var(--sub);line-height:1.75}
+
+/* ---- recommendation ---- */
+.recommendation{padding-top:0;background:#fff}
+.recommendation-card{overflow:hidden;border:1px solid #cdeedd;border-radius:var(--r-xl);background:#fff;box-shadow:var(--sh)}
+.recommendation-photo{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--bg2)}
+.recommendation-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:20% center}
+.recommendation-body{padding:26px 22px 28px}
+.recommendation-label{display:inline-block;margin-bottom:16px;padding:5px 12px;border-radius:999px;background:var(--green-l);color:var(--green-d);font-size:.75rem;font-weight:700}
+.recommendation-title{font-size:1.5rem;line-height:1.6;letter-spacing:.01em}
+.recommendation-text{margin-top:16px;color:#3c4552;font-size:.9rem;line-height:2}
+.recommendation-author{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);line-height:1.6}
+.recommendation-author span{display:block;color:var(--sub);font-size:.78rem}
+.recommendation-author b{display:block;margin-top:4px;font-size:1.13rem;font-weight:700;letter-spacing:.06em}
+@media(min-width:768px){
+  .recommendation-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+  .recommendation-photo{aspect-ratio:auto;min-height:380px}
+  .recommendation-body{padding:36px}
+  .recommendation-title{font-size:1.85rem}
+  .recommendation-text{font-size:.95rem}
+  .recommendation-author{margin-top:26px}
+}
+@media(min-width:1024px){
+  .recommendation-body{padding:40px 44px}
+  .recommendation-title{font-size:2rem}
+}
+
+/* ---- worry ---- */
+.worry-sec{background:var(--bg2)}
+.worry-grid{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.worry{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--sh-s)}
+.worry .ic{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--coral-l);display:grid;place-items:center;font-size:1.1rem}
+.worry b{font-size:.92rem;font-weight:800;display:block}
+.worry small{color:var(--sub);display:block;margin-top:3px;font-size:.8rem;line-height:1.7}
+.bridge{text-align:center;margin-top:26px;font-size:1.05rem;font-weight:900;font-family:"Zen Maru Gothic",sans-serif;line-height:1.6}
+.bridge .hl{color:var(--green-d);background:linear-gradient(transparent 66%,#d6f5e4 66%)}
+
+/* ---- solution ---- */
+.solution{background:#fff}
+.fact{margin:24px auto 0;text-align:center;background:var(--green-l);border-radius:var(--r-l);padding:22px 18px;border:1px solid #cdeedd}
+.fact .big{font-size:1.02rem;font-weight:900;font-family:"Zen Maru Gothic",sans-serif;line-height:1.7}
+.fact .big em{font-style:normal;color:var(--green-d)}
+/* 比較表：スマホはカード型 */
+.cmp{margin:26px auto 0;display:flex;flex-direction:column;gap:10px}
+.cmp-row{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh-s);background:#fff}
+.cmp-row .ttl{background:var(--bg2);padding:10px 14px;font-weight:800;font-size:.82rem}
+.cmp-row .vals{display:grid;grid-template-columns:1fr 1fr}
+.cmp-row .v{padding:12px 14px;font-size:.8rem;line-height:1.65}
+.cmp-row .v.old{color:var(--sub);border-right:1px solid var(--line)}
+.cmp-row .v.new{background:#f4fcf7;color:var(--green-d);font-weight:800}
+.cmp-row .v .lb{display:block;font-family:"Outfit",sans-serif;font-size:.6rem;letter-spacing:.08em;color:var(--mute);font-weight:800;margin-bottom:3px}
+.cmp-row .v.new .lb{color:var(--green)}
+.supervise{margin:20px auto 0;background:var(--yellow-l);border:1px dashed #e7cf8a;border-radius:var(--r);padding:14px 16px;font-size:.78rem;color:#7a6220;line-height:1.7}
+
+/* ---- steps ---- */
+.steps{background:var(--bg2)}
+.step-row{display:flex;flex-direction:column;gap:10px;margin-top:26px}
+.step{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:13px;align-items:flex-start;box-shadow:var(--sh-s)}
+.step .stno{flex:0 0 auto;width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;font-family:"Outfit",sans-serif;font-weight:800;display:grid;place-items:center;font-size:.9rem;box-shadow:0 6px 12px -6px rgba(14,143,78,.9)}
+.step h3{font-size:.98rem;margin-bottom:3px}
+.step p{font-size:.82rem;color:var(--sub);line-height:1.7}
+.week{margin:24px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:20px;box-shadow:var(--sh-s)}
+.week h4{text-align:center;margin-bottom:14px;font-size:.98rem}
+.week-grid{display:grid;grid-template-columns:1fr;gap:9px}
+.wk{background:var(--bg2);border-radius:var(--r-s);padding:12px 14px;display:flex;align-items:center;gap:10px}
+.wk .d{font-family:"Outfit",sans-serif;font-weight:800;color:var(--green);font-size:.65rem;background:#fff;border-radius:6px;padding:3px 8px;flex:0 0 auto;letter-spacing:.06em}
+.wk p{font-size:.84rem;font-weight:700}
+
+/* ---- change / voices ---- */
+.outcome{background:#fff}
+.change-grid{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+.change{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--sh-s);display:flex;gap:13px;align-items:flex-start}
+.change .emo{font-size:1.6rem;line-height:1.2;flex:0 0 auto}
+.change h3{font-size:.98rem;margin-bottom:4px}
+.change p{color:var(--sub);font-size:.82rem;line-height:1.7}
+.voices{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.voice{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r-l);padding:20px}
+.voice .stars{color:#ffb703;letter-spacing:2px;font-size:.9rem}
+.voice blockquote{font-size:.9rem;font-weight:600;margin:9px 0 14px;line-height:1.85}
+.voice .who{display:flex;align-items:center;gap:10px}
+.voice .av{width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:#fff;font-weight:800;font-family:"Outfit",sans-serif;font-size:.9rem;flex:0 0 auto}
+.voice .who b{font-size:.84rem}
+.voice .who small{color:var(--mute);font-size:.7rem;display:block}
+
+/* ---- coaches ---- */
+.teachers{background:var(--bg2)}
+.hire{margin:22px auto 0;text-align:center;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:20px;box-shadow:var(--sh-s)}
+.hire .big{font-size:1.3rem;font-weight:900;font-family:"Zen Maru Gothic",sans-serif;color:var(--green-d)}
+.hire p{color:var(--sub);font-size:.82rem;margin-top:6px;line-height:1.7}
+.teach-grid{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.teacher{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;gap:13px;align-items:flex-start;box-shadow:var(--sh-s)}
+.teacher .ph{width:52px;height:52px;flex:0 0 auto;border-radius:14px;background:var(--green-l);display:grid;place-items:center;color:var(--green-d);font-size:1.3rem;font-weight:800;font-family:"Outfit",sans-serif}
+.teacher h3{font-size:.96rem}
+.teacher .role{color:var(--green);font-weight:800;font-size:.7rem;margin:1px 0 5px;font-family:"Outfit",sans-serif;letter-spacing:.05em}
+.teacher p{font-size:.8rem;color:var(--sub);line-height:1.7}
+
+/* ---- pricing ---- */
+.pricing{background:#fff}
+.price-grid{display:flex;flex-direction:column;gap:14px;margin-top:26px}
+.plan{background:#fff;border:1.5px solid var(--line);border-radius:var(--r-l);padding:24px 20px;position:relative;box-shadow:var(--sh)}
+.plan.pop{border-color:var(--green);box-shadow:0 4px 10px rgba(22,179,100,.08), 0 20px 40px -20px rgba(22,179,100,.5)}
+.plan .ribbon{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--green);color:#fff;font-weight:800;font-size:.7rem;padding:5px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(14,143,78,.9)}
+.plan h3{font-size:1.05rem;text-align:center}
+.plan .price{font-family:"Outfit",sans-serif;font-weight:800;font-size:2rem;color:var(--ink);margin:6px 0 0;text-align:center;line-height:1.1}
+.plan .price small{font-size:.72rem;color:var(--sub);font-weight:700;font-family:"Noto Sans JP",sans-serif}
+.plan ul{list-style:none;margin:16px 0 0}
+.plan ul li{padding:7px 0 7px 24px;position:relative;font-size:.85rem;color:#3c4552;line-height:1.7}
+.plan ul li::before{content:"✓";position:absolute;left:0;top:7px;color:var(--green);font-weight:900}
+.enroll{margin:14px auto 0;display:flex;flex-direction:column;gap:6px;background:var(--bg2);border-radius:var(--r);padding:14px 16px;font-size:.82rem}
+.enroll b{color:var(--green-d)}
+.cost-note{margin:14px auto 0;font-size:.74rem;color:var(--mute);text-align:center;line-height:1.7}
+.cost-compare{margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:var(--r-l);padding:20px;box-shadow:var(--sh-s)}
+.cost-compare h4{text-align:center;margin-bottom:14px;font-size:.94rem}
+.bar{margin:10px 0}
+.bar .bl{font-size:.76rem;font-weight:800;color:var(--sub);margin-bottom:4px;display:block}
+.bar .track{background:#eef2f6;border-radius:8px;overflow:hidden;height:24px}
+.bar .fill{height:100%;background:var(--green);display:flex;align-items:center;justify-content:flex-end;padding-right:9px;color:#fff;font-weight:800;font-size:.7rem}
+.bar .fill.alt{background:#c7cfd8;color:#48525e}
+
+/* ---- faq ---- */
+.faq{background:var(--bg2)}
+.faq-list{margin:24px auto 0}
+details{background:#fff;border:1px solid var(--line);border-radius:var(--r);margin-bottom:9px;overflow:hidden;box-shadow:var(--sh-s)}
+summary{list-style:none;cursor:pointer;padding:15px 44px 15px 46px;font-weight:800;position:relative;font-size:.88rem;line-height:1.6}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";position:absolute;left:14px;top:14px;width:24px;height:24px;background:var(--green-l);color:var(--green-d);border-radius:7px;display:grid;place-items:center;font-family:"Outfit",sans-serif;font-weight:800;font-size:.76rem}
+summary::after{content:"+";position:absolute;right:18px;top:12px;font-size:1.3rem;color:var(--green);transition:.3s}
+details[open] summary::after{transform:rotate(45deg)}
+details .body{padding:0 18px 16px 46px;color:var(--sub);font-size:.83rem;line-height:1.8}
+
+/* ---- final cta ---- */
+.final{background:var(--green);color:#fff;text-align:center;overflow:hidden}
+.final .eyebrow{color:rgba(255,255,255,.85)}
+.final h2{font-size:1.6rem;color:#fff}
+.final p{margin:12px auto 0;font-size:.92rem;opacity:.95;max-width:420px}
+.gift{display:flex;align-items:center;justify-content:center;gap:9px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.32);border-radius:var(--r);padding:13px 16px;margin:20px auto 0;font-weight:800;font-size:.84rem;max-width:400px;line-height:1.6}
+.final-steps{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:20px 0 22px}
+.final-steps .s{background:rgba(255,255,255,.16);border-radius:10px;padding:9px 12px;font-weight:800;font-size:.76rem}
+.final-steps .arw{opacity:.7;font-size:.9rem}
+.final .btns{display:flex;flex-direction:column;gap:10px;max-width:380px;margin:0 auto}
+.final .btn{background:#fff;color:var(--green-d);box-shadow:0 12px 26px -12px rgba(0,0,0,.5)}
+.final .btn.line{background:var(--line-g);color:#fff}
+.risk{margin-top:16px;font-size:.76rem;opacity:.95;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-weight:700}
+
+/* ---- footer ---- */
+footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
+.foot-grid{display:flex;flex-direction:column;gap:24px}
+.foot-grid h4{color:#fff;margin-bottom:8px;font-size:.9rem}
+.foot-grid a{color:#9fadbe;display:block;padding:4px 0}
+.foot-note{border-top:1px solid #253044;margin-top:24px;padding-top:16px;font-size:.7rem;color:#6c7b8e;line-height:1.8}
+
+/* ---- sticky cta（スマホ主体なので常時表示） ---- */
+.sticky{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 -4px 20px -6px rgba(16,23,34,.22);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:90;border-top:1px solid var(--line)}
+.sticky a{flex:1;text-align:center;padding:13px 6px;border-radius:12px;font-weight:900;font-size:.86rem;font-family:"Zen Maru Gothic",sans-serif}
+.sticky .l{background:var(--line-g);color:#fff}
+.sticky .f{background:var(--green);color:#fff}
+
+.reveal{opacity:0;transform:translateY(20px);transition:.65s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  .blk{animation:none}
+}
+
+/* ============================================================
+   タブレット／PC（スマホ設計を土台に拡張）
+   ============================================================ */
+@media(min-width:768px){
+  body{font-size:16px}
+  section{padding:84px 0}
+  .sec-title{font-size:2rem}
+  .sec-lead{font-size:1rem}
+  .btn{width:auto}
+  .burger,.drawer,.scrim{display:none}
+  .nav-links{display:flex;align-items:center;gap:22px}
+  .nav-links a{font-weight:700;font-size:.88rem}
+  .nav-links a:hover{color:var(--green-d)}
+  .nav-cta{display:inline-flex;background:var(--green);color:#fff;padding:10px 20px;border-radius:999px;font-weight:900;font-size:.84rem;box-shadow:0 8px 18px -8px rgba(14,143,78,.9)}
+  .logo{font-size:1.08rem}
+
+  .mv{padding:56px 0 72px}
+  /* 左カラム＝コピー＋アクション / 右カラム＝ビジュアル */
+  .mv-inner{display:grid;grid-template-columns:1.02fr .98fr;gap:44px 44px;align-items:center;text-align:left}
+  .mv-copy{grid-column:1;grid-row:1;align-self:end}
+  .mv-actions{grid-column:1;grid-row:2;align-self:start}
+  .mv-visual{grid-column:2;grid-row:1 / span 2;align-self:center}
+  .mv-badges{justify-content:flex-start}
+  .mv h1{font-size:3rem;text-align:left}
+  .mv-lead{text-align:left;margin-left:0;font-size:1.05rem;max-width:none}
+  .equation{margin-left:0;max-width:420px}
+  .mv-visual{margin:0;max-width:none}
+  .blk-1{width:104px;top:-28px;left:-26px}
+  .blk-2{width:84px;bottom:-30px;right:-18px}
+  .blk-3{width:64px;right:-32px}
+  .bub{font-size:.9rem}
+  .mv-cta{flex-direction:row;margin-left:0;max-width:none}
+  .mv-cta .btn{flex:0 0 auto}
+  .mv-micro{text-align:left}
+  .mv-stats{margin-left:0;max-width:460px;gap:10px}
+  .mv-stats .num{font-size:1.5rem}
+  .mv-stats .lbl{font-size:.68rem}
+
+  .trust-in{justify-content:center;flex-wrap:wrap;overflow:visible}
+  .point-list{flex-direction:row;gap:18px}
+  .point{flex-direction:column;flex:1}
+  .point .pic{width:100%;height:150px;flex:none}
+  .worry-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .bridge{font-size:1.25rem;margin-top:34px}
+  .fact .big{font-size:1.2rem}
+  .cmp{max-width:820px}
+  .cmp-row{display:grid;grid-template-columns:200px 1fr 1fr;align-items:stretch}
+  .cmp-row .ttl{display:flex;align-items:center;background:#fff;border-right:1px solid var(--line)}
+  .cmp-row .vals{display:contents}
+  .step-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .step{flex-direction:column;text-align:center;align-items:center}
+  .week-grid{grid-template-columns:repeat(3,1fr)}
+  .wk{flex-direction:column;text-align:center;gap:6px}
+  .change-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .change{flex-direction:column;text-align:center;align-items:center}
+  .voices{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .teach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .teacher{flex-direction:column;text-align:center;align-items:center}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:780px;margin-left:auto;margin-right:auto}
+  .enroll{flex-direction:row;justify-content:space-between;max-width:780px}
+  .cost-compare,.cost-note{max-width:780px}
+  .final h2{font-size:2.2rem}
+  .final .btns{flex-direction:row;max-width:none;justify-content:center}
+  .final-steps .s{font-size:.86rem;padding:11px 18px}
+  .foot-grid{flex-direction:row;justify-content:space-between}
+  .sticky{display:none}
+  footer{padding-bottom:48px}
+}
+@media(min-width:1024px){
+  .mv h1{font-size:3.4rem}
+}
+
+.mv-disclaimer{text-align:center;font-size:.63rem;color:var(--mute);margin-top:14px;line-height:1.6;font-weight:600}
+@media(min-width:768px){ .mv-disclaimer{text-align:left;max-width:520px} }
+/* --- スマホFV：スクロールなしで「マイクラ×英語＝世界と友達」まで収める --- */
+@media(max-width:767px){
+  .mv{padding:14px 0 32px}
+  .mv-badges{margin-bottom:10px;gap:6px}
+  .mv h1{font-size:1.7rem}
+  .mv-lead{margin-top:10px;font-size:.88rem}
+  .equation{margin-top:14px;gap:6px}
+  .eq-item{padding:9px 4px}
+  .eq-item .ic{font-size:1.25rem}
+  .mv-visual{margin:18px auto 22px;max-width:320px}
+  .mv-stats{margin-top:18px}
+  .mv-cta{margin-top:14px}
+}
+</style>
+</head>
+<body>
+<!--<div class="sample-note">※ 本ページはサンプル（構成案）です。数値・写真・実績・料金等は確定情報に差し替えてご利用ください。写真はイメージです。</div>-->
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="mark">🌏</span><span>Next Global Club<small>英語 × マインクラフト</small></span></a>
+    <nav class="nav-links">
+      <a href="#worry">お悩み</a>
+      <a href="#feature">特長</a>
+      <a href="#steps">学びの流れ</a>
+      <a href="#price">料金</a>
+      <a href="#faq">Q&amp;A</a>
+      <a href="#cta" class="nav-cta">無料体験に申し込む</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="メニューを開く" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="drawer" id="drawer" aria-label="メニュー">
+  <button class="drawer-close" id="drawerClose" aria-label="メニューを閉じる">×</button>
+  <a href="#worry">お悩み</a>
+  <a href="#feature">特長</a>
+  <a href="#steps">学びの流れ</a>
+  <a href="#price">料金プラン</a>
+  <a href="#faq">よくある質問</a>
+  <a href="#cta" class="btn line">無料体験に申し込む</a>
+</nav>
+
+<!-- ============ MV（最重要） ============ -->
+<section class="mv" id="hero">
+  <div class="wrap mv-inner">
+    <div class="mv-copy">
+      <div class="mv-badges">
+        <span class="tag">🎮 小学3〜6年生</span>
+        <span class="tag sky">💻 オンライン完結</span>
+        <span class="tag yellow">🏠 送り迎え不要</span>
+      </div>
+      <h1>ゲームの時間を、<br><span class="hl">英語の時間</span>に。</h1>
+      <p class="mv-lead">大好きな<b>マインクラフト</b>の中で、英語を「使って」覚える。<br>小学生のためのオンライン英語スクールです。</p>
+
+      <!-- 訴求軸を一目で（スマホでも1画面に収まるようリード直下へ） -->
+      <div class="equation">
+        <div class="eq-item">
+          <div class="ic">⛏</div>
+          <b>マイクラ</b>
+          <small>大好きな世界で</small>
+        </div>
+        <div class="eq-op en">×</div>
+        <div class="eq-item">
+          <div class="ic">🗣</div>
+          <b>英語</b>
+          <small>話す・聞く</small>
+        </div>
+        <div class="eq-op en">=</div>
+        <div class="eq-item goal">
+          <div class="ic">🌏</div>
+          <b>世界と友達</b>
+          <small>楽しいから続く</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- MVビジュアル：実写 ＋ マイクラ風3Dブロック（スマホでは見出し直下に配置） -->
+    <div class="mv-visual">
+      <!-- 3Dブロック（草ブロック） -->
+      <svg class="blk blk-1" viewBox="0 0 120 130" aria-hidden="true">
+        <polygon points="60,18 108,42 60,66 12,42" fill="#5fd07a"/>
+        <polygon points="60,24 100,44 60,64 20,44" fill="#6ee08a" opacity=".55"/>
+        <polygon points="12,42 60,66 60,112 12,88" fill="#8a5c33"/>
+        <polygon points="108,42 60,66 60,112 108,88" fill="#a26c3c"/>
+        <polygon points="12,42 60,66 60,76 12,52" fill="#4fb469"/>
+        <polygon points="108,42 60,66 60,76 108,52" fill="#5cc477"/>
+        <polygon points="24,60 36,66 36,78 24,72" fill="#75492a" opacity=".55"/>
+        <polygon points="72,76 84,70 84,82 72,88" fill="#b87c48" opacity=".5"/>
+      </svg>
+      <!-- 3Dブロック（ダイヤ風） -->
+      <svg class="blk blk-2" viewBox="0 0 120 130" aria-hidden="true">
+        <polygon points="60,18 108,42 60,66 12,42" fill="#7fdcea"/>
+        <polygon points="12,42 60,66 60,112 12,88" fill="#3fa9bd"/>
+        <polygon points="108,42 60,66 60,112 108,88" fill="#55c1d3"/>
+        <polygon points="48,36 66,45 48,54 30,45" fill="#ffffff" opacity=".65"/>
+        <polygon points="28,62 40,68 40,80 28,74" fill="#2f8fa2" opacity=".5"/>
+      </svg>
+      <!-- 3Dブロック（ゴールド風） -->
+      <svg class="blk blk-3" viewBox="0 0 120 130" aria-hidden="true">
+        <polygon points="60,18 108,42 60,66 12,42" fill="#ffd766"/>
+        <polygon points="12,42 60,66 60,112 12,88" fill="#d9a12c"/>
+        <polygon points="108,42 60,66 60,112 108,88" fill="#eeb63f"/>
+        <polygon points="60,30 84,42 60,54 36,42" fill="#fff0b8" opacity=".7"/>
+      </svg>
+
+      <span class="bub bub-1">Hello! Let's build!</span>
+      <span class="bub bub-2">Nice one! 🎉</span>
+
+      <div class="mv-photo">
+        <img src="images/hero.jpg"
+             alt="ヘッドセットをつけて一緒に盛り上がる小学生たち" width="1536" height="1024" fetchpriority="high">
+        <span class="cap">🎧 自宅から、英語だけの時間へ</span>
+      </div>
+    </div>
+
+    <div class="mv-actions">
+      <div class="mv-stats">
+        <div class="s"><div class="num">97<small>%</small></div><div class="lbl">継続率</div></div>
+        <div class="s"><div class="num">1,200<small>名</small></div><div class="lbl">累計生徒</div></div>
+        <div class="s"><div class="num">98<small>%</small></div><div class="lbl">体験満足度</div></div>
+        <div class="s"><div class="num">4.9</div><div class="lbl">保護者評価</div></div>
+      </div>
+      <p class="mv-micro" style="margin-top:8px"><span class="ph-flag">要数値</span> 上記4項目は確定値に差し替え</p>
+      <p class="mv-micro">✅ 勧誘は一切なし ／ かんたん30秒で申込 ／ ご都合の良い日程で</p>
+      <div class="mv-cta">
+        <a href="#cta" class="btn line">まずは無料体験に申し込む</a>
+        <a href="#feature" class="btn ghost">3分でわかる特長を見る</a>
+      </div>
+      <p class="mv-disclaimer">※ 本サービスはMinecraftの公式製品・サービスではございません。MojangまたはMicrosoftから承認を受けておらず、関連性もありません。</p>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST ============ -->
+<div class="trust reveal">
+  <div class="wrap trust-in">
+    <span class="t">🏆 メディア掲載実績</span>
+    <span class="t">👨‍👩‍👧 保護者満足度 高評価</span>
+    <span class="t">🌐 全国・海外に生徒</span>
+    <span class="t">🏝 沖縄キャンプ開催</span>
+    <span class="t" style="color:#a8730a">※ 実績・数値は確定後に差し替え</span>
+  </div>
+</div>
+
+<!-- ============ 3 POINTS（英語×マイクラを具体化） ============ -->
+<section class="points" id="feature">
+  <div class="wrap">
+    <div class="read" style="text-align:center">
+      <span class="eyebrow">Features</span>
+      <h2 class="sec-title">NGCだからできる、3つのこと</h2>
+      <p class="sec-lead">「授業のときだけ英語」を卒業。英語を使う量が、圧倒的に増えます。</p>
+    </div>
+    <div class="point-list">
+      <div class="point reveal">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1603695762547-fba8b88ac8ad?q=80&w=600&auto=format&fit=crop" alt="ノートPCに向かって手を挙げ、英語で発言する子ども" loading="lazy" width="600" height="400"></div>
+        <div>
+          <div class="no en">POINT 01</div>
+          <h3>ゲームで4技能の土台をつくる</h3>
+          <p>Minecraftのミッションを通じて、聞く・話す・読む・書くを自然に反復。楽しいから続く、続くから伸びる設計です。</p>
+        </div>
+      </div>
+      <div class="point reveal">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1611623516688-c47bb8d43311?q=80&w=600&auto=format&fit=crop" alt="オンラインで仲間とつながる子ども" loading="lazy" width="600" height="400"></div>
+        <div>
+          <div class="no en">POINT 02</div>
+          <h3>授業だけで終わらない毎日</h3>
+          <p>週1回のフリータイムでは、生徒同士が英語だけでゲーム。常時つながれるコミュニティで、英語が日常になります。</p>
+        </div>
+      </div>
+      <div class="point reveal">
+        <div class="pic"><img src="https://images.unsplash.com/photo-1608106055806-e892769d2e5a?q=80&w=600&auto=format&fit=crop" alt="タブレットで楽しそうに学ぶ子ども" loading="lazy" width="600" height="400"></div>
+        <div>
+          <div class="no en">POINT 03</div>
+          <h3>全国・海外に仲間ができる</h3>
+          <p>半年に一度の沖縄プレミアムキャンプでリアルに出会える。「世界中に友達がいる」未来を本当に実現します。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RECOMMENDATION ============ -->
+<section class="recommendation" id="recommendation" aria-labelledby="recommendationTitle">
+  <div class="wrap">
+    <div class="recommendation-card">
+      <div class="recommendation-photo">
+        <img src="images/person.webp" alt="面白法人カヤック 柳澤大輔さん" width="2000" height="1333" loading="lazy" decoding="async">
+      </div>
+      <div class="recommendation-body">
+        <p class="recommendation-label">推薦コメント</p>
+        <blockquote>
+          <h2 class="recommendation-title" id="recommendationTitle">「面白い」から、世界は広がる。</h2>
+          <p class="recommendation-text">ゲームをきっかけに、英語を使い、仲間とつながる。オンラインで学び、沖縄で実際に会う。NGCは、子どもたちの「やってみたい」を広げる、新しい学びの場です。こうした挑戦を応援しています。</p>
+        </blockquote>
+        <p class="recommendation-author"><span>面白法人カヤック</span><b>柳澤大輔</b></p>
+      </div>
+    </div>
+  </div>
+</section>
+<style>
+
+  @media (max-width:500px) {
+    .recommendation-title{
+      font-size: 20px;
+    }
+  }
+</style>
+
+<!-- ============ WORRY ============ -->
+<section class="worry-sec" id="worry">
+  <div class="wrap">
+    <div class="read" style="text-align:center">
+      <span class="eyebrow">Worry</span>
+      <h2 class="sec-title">こんなお悩み、<br>ありませんか？</h2>
+    </div>
+    <div class="worry-grid read">
+      <div class="worry"><span class="ic">😕</span><div><b>通わせているけど、効果が見えない</b><small>週1回のレッスンだけでは、英語を使う量がどうしても足りない。</small></div></div>
+      <div class="worry"><span class="ic">🎮</span><div><b>ゲームばかりで、将来が少し心配</b><small>大好きなゲームを、そのまま「学び」に変えられたら…。</small></div></div>
+      <div class="worry"><span class="ic">🙍</span><div><b>自信がなく、受け身な子になってきた</b><small>「やってみたい」と自分から動ける子になってほしい。</small></div></div>
+      <div class="worry"><span class="ic">🚗</span><div><b>送り迎えや時間のやりくりが大変</b><small>習い事を増やしたいけれど、親の負担も限界。</small></div></div>
+    </div>
+    <p class="bridge">その悩み、<span class="hl">「英語を使う環境ごと」</span><br>変えれば解決できます。</p>
+  </div>
+</section>
+
+<!-- ============ SOLUTION ============ -->
+<section class="solution" id="solution">
+  <div class="wrap">
+    <div class="read" style="text-align:center">
+      <span class="eyebrow">Solution</span>
+      <h2 class="sec-title">留学しなくても、<br>“英語漬け”の毎日が手に入る。</h2>
+      <p class="sec-lead">英語が伸びる子には、共通点があります。それは才能ではなく「英語に触れる量」でした。</p>
+    </div>
+    <div class="fact read">
+      <p class="big">英語が伸びる子は、<em>英語を話す量・触れる量が圧倒的に多い。</em><br>NGCは、その“量”を生み出す環境を丸ごと提供します。</p>
+    </div>
+
+    <div class="cmp" id="cmpList"></div>
+
+    <div class="supervise read">🔬 <b>教育的根拠・監修：</b>（要確認）連携する教育機関・専門家・第二言語習得理論に基づく設計であることをここに明示します。※科学的根拠の明示は、保護者の納得度を大きく高めます。</div>
+  </div>
+</section>
+
+<!-- ============ STEPS ============ -->
+<section class="steps" id="steps">
+  <div class="wrap">
+    <div class="read" style="text-align:center">
+      <span class="eyebrow">Curriculum</span>
+      <h2 class="sec-title">入会後の“続けられる”<br>学習ステップ</h2>
+      <p class="sec-lead">何を、どんな順番で学ぶのか。ゴールまでの道のりが見えるから、安心して続けられます。</p>
+    </div>
+    <div class="step-row" id="stepRow"></div>
+    <div class="week read">
+      <h4>ある1週間のイメージ</h4>
+      <div class="week-grid">
+        <div class="wk"><span class="d">LESSON</span><p>コーチとの英語レッスン</p></div>
+        <div class="wk"><span class="d">FREE TIME</span><p>仲間と英語だけでゲーム</p></div>
+        <div class="wk"><span class="d">COMMUNITY</span><p>いつでも英語でつながる</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHANGE + VOICES ============ -->
+<section class="outcome" id="outcome">
+  <div class="wrap">
+    <div class="read" style="text-align:center">
+      <span class="eyebrow">Change</span>
+      <h2 class="sec-title">半年後、子どもはこう変わる。</h2>
+    </div>
+    <div class="change-grid">
+      <div class="change reveal"><span class="emo">✨</span><div><h3>自分から学ぶように</h3><p>誰かに言われなくても、自分から英語に向かう「自律性」が育ちます。</p></div></div>
+      <div class="change reveal"><span class="emo">✈️</span><div><h3>世界へ目を向ける</h3><p>「留学してみたい！」と、自分から世界に興味を持つ「視野」が広がります。</p></div></div>
+      <div class="change reveal"><span class="emo">🚀</span><div><h3>挑戦できる子に</h3><p>自信をつけ、新しいことへ自発的に挑戦する「自己肯定感」が高まります。</p></div></div>
+    </div>
+    <div class="voices">
+      <div class="voice reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>「英語が嫌いだった息子が、今では自分からゲームの中で英語を話しています。“留学したい”と言い出したのには驚きました。」</blockquote>
+        <div class="who"><span class="av">M</span><div><b>小5男子の保護者さま</b><small>※ 掲載用の声は確定後に差し替え</small></div></div>
+      </div>
+      <div class="voice reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>「送り迎えがいらないのが本当に助かります。オンラインなのに、全国に友達ができて毎日楽しそう。続けられているのが何よりです。」</blockquote>
+        <div class="who"><span class="av">K</span><div><b>小4女子の保護者さま</b><small>※ 掲載用の声は確定後に差し替え</small></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COACHES ============ -->
+<section class="teachers" id="teachers">
+  <div class="wrap">
+    <div class="read" style="text-align:center">
+      <span class="eyebrow">Coaches</span>
+      <h2 class="sec-title">教えるのは、<br>選ばれたコーチたち</h2>
+      <p class="sec-lead">「誰が教えてくれるのか」は、いちばん気になるところ。だからこそ、人柄も実力も見えるようにしています。</p>
+    </div>
+    <div class="hire read"><p class="big">採用率 5% <span class="ph-flag">要数値</span></p><p>英語力・子どもへの関わり方・Minecraft経験を重視した、厳しい基準をクリアしたコーチだけが在籍します。</p></div>
+    <div class="teach-grid">
+      <div class="teacher reveal"><span class="ph">A</span><div><h3>コーチA（仮）</h3><div class="role">BILINGUAL COACH</div><p>海外在住経験あり。ゲームと英語の両方を愛する、子どもの「好き」を伸ばすのが得意なコーチ。</p></div></div>
+      <div class="teacher reveal"><span class="ph">B</span><div><h3>コーチB（仮）</h3><div class="role">BILINGUAL COACH</div><p>元英語講師。一人ひとりのペースに合わせた声かけで、内気な子も自然と話せるように。</p></div></div>
+      <div class="teacher reveal"><span class="ph">R</span><div><h3>代表（仮）</h3><div class="role">FOUNDER</div><p>「留学しなくても、世界とつながれる環境を」——NGCを立ち上げた想いをここに掲載します。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="pricing" id="price">
+  <div class="wrap">
+    <div class="read" style="text-align:center">
+      <span class="eyebrow">Price</span>
+      <h2 class="sec-title">わかりやすい料金プラン</h2>
+      <p class="sec-lead">授業・フリータイム・コミュニティ、すべて込み。習い事以上・留学未満のコスパで“英語漬け”が手に入ります。</p>
+    </div>
+    <div class="price-grid">
+      <div class="plan reveal">
+        <h3>週1回コース</h3>
+        <div class="price">19,800<small>円/月（税込）</small></div>
+        <ul>
+          <li>週1回の英語レッスン</li>
+          <li>週1回のフリータイム参加</li>
+          <li>コミュニティ参加</li>
+          <li>沖縄キャンプ参加権（費用別途）</li>
+        </ul>
+      </div>
+      <div class="plan pop reveal">
+        <span class="ribbon">いちばん人気</span>
+        <h3>週2回コース</h3>
+        <div class="price">24,800<small>円/月（税込）</small></div>
+        <ul>
+          <li>週2回の英語レッスン</li>
+          <li>フリータイム参加</li>
+          <li>コミュニティ参加</li>
+          <li>沖縄キャンプ参加権（費用別途）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="enroll"><span>入会金：<b>4,980円（税込）</b></span><span>料金に含むもの：<b>授業・フリータイム・コミュニティ参加</b></span></div>
+    <p class="cost-note">※ 沖縄キャンプは別途費用。教材・Minecraft等の必要環境は「Q&amp;A」をご確認ください。（費用の有無は確定後に明示）</p>
+    <div class="cost-compare reveal">
+      <h4>他の選択肢との“英語に触れる量”イメージ</h4>
+      <div class="bar"><span class="bl">NGC</span><div class="track"><div class="fill" style="width:92%">授業＋日常</div></div></div>
+      <div class="bar"><span class="bl">一般的な英会話</span><div class="track"><div class="fill alt" style="width:32%">週1レッスン</div></div></div>
+      <div class="bar"><span class="bl">短期留学</span><div class="track"><div class="fill alt" style="width:70%">期間限定・高額</div></div></div>
+      <p class="cost-note" style="margin-top:8px">※ イメージ図。数値は確定情報に差し替え。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="read" style="text-align:center">
+      <span class="eyebrow">FAQ</span>
+      <h2 class="sec-title">よくあるご質問</h2>
+    </div>
+    <div class="faq-list read" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="final" id="cta">
+  <div class="wrap">
+    <span class="eyebrow">Free Trial</span>
+    <h2>まずは、無料体験授業へ。</h2>
+    <p>お子さまが英語を話す瞬間を、その目でご覧ください。オンラインなので、ご自宅からかんたんに参加できます。</p>
+    <div class="gift">🎁 体験参加で「英語ゲーム攻略フレーズ30選」をプレゼント（要検討）</div>
+    <div class="final-steps">
+      <span class="s">① かんたん申込</span><span class="arw">→</span>
+      <span class="s">② 日程を調整</span><span class="arw">→</span>
+      <span class="s">③ 無料で体験</span>
+    </div>
+    <div class="btns">
+      <a href="#" class="btn line">LINEで無料体験を申し込む</a>
+      <a href="#" class="btn">フォームで申し込む</a>
+    </div>
+    <div class="risk"><span>✅ 無料</span><span>✅ しつこい勧誘なし</span><span>✅ いつでも退会OK</span></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="max-width:300px">
+        <a href="#top" class="logo" style="color:#fff"><span class="mark">🌏</span><span>Next Global Club</span></a>
+        <p style="margin-top:12px;color:#6c7b8e">Minecraftで学ぶ、小学生のためのオンライン英語スクール。ゲームの時間を、英語の時間に。</p>
+      </div>
+      <div><h4>サービス</h4><a href="#feature">特長</a><a href="#steps">学びの流れ</a><a href="#price">料金プラン</a><a href="#faq">よくある質問</a></div>
+      <div><h4>お問い合わせ</h4><a href="#cta">無料体験に申し込む</a><a href="#cta">公式LINE</a><a href="#">運営会社（仮）</a><a href="#">特定商取引法に基づく表記</a></div>
+    </div>
+    <div class="foot-note">Next Global Club（仮）／運営会社名・住所・問い合わせ先はこちらに記載します。© Next Global Club. 本ページはサンプルです。写真はイメージ（Unsplash）であり、確定素材に差し替えてご利用ください。</div>
+  </div>
+</footer>
+
+<div class="sticky">
+  <a href="#cta" class="l">LINEで無料体験</a>
+  <a href="#cta" class="f">フォームで申込</a>
+</div>
+
+<script>
+/* ---- drawer ---- */
+const burger=document.getElementById('burger'),
+      drawer=document.getElementById('drawer'),
+      scrim=document.getElementById('scrim'),
+      drawerClose=document.getElementById('drawerClose');
+function setDrawer(open){
+  drawer.classList.toggle('open',open);
+  scrim.classList.toggle('on',open);
+  burger.setAttribute('aria-expanded',open?'true':'false');
+  document.body.style.overflow=open?'hidden':'';
+}
+burger.addEventListener('click',()=>setDrawer(!drawer.classList.contains('open')));
+drawerClose.addEventListener('click',()=>setDrawer(false));
+scrim.addEventListener('click',()=>setDrawer(false));
+drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setDrawer(false)));
+
+/* ---- header shadow ---- */
+const header=document.querySelector('header');
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>10);},{passive:true});
+
+/* ---- 比較データ ---- */
+const cmp=[
+  {k:'学習機会',    old:'週1回のレッスンのみ',   ngc:'授業＋フリータイム＋コミュニティ'},
+  {k:'英語を使う環境',old:'レッスン時間だけ',     ngc:'日常的につながれる環境を提供'},
+  {k:'仲間とのつながり',old:'クラス内のみ',       ngc:'全国・海外の仲間とつながれる'},
+  {k:'リアル体験',   old:'なし',                ngc:'半年に一度、沖縄キャンプ開催'},
+  {k:'続けやすさ',   old:'「やらされる」学習',    ngc:'大好きなゲームだから続く'}
+];
+document.getElementById('cmpList').innerHTML=cmp.map(c=>`
+  <div class="cmp-row">
+    <div class="ttl">${c.k}</div>
+    <div class="vals">
+      <div class="v old"><span class="lb">一般的な英会話教室</span>${c.old}</div>
+      <div class="v new"><span class="lb">NEXT GLOBAL CLUB</span>${c.ngc}</div>
+    </div>
+  </div>`).join('');
+
+/* ---- ステップ ---- */
+const steps=[
+  {n:'1',t:'かんたんスタート',d:'マイクとPC/タブレットがあればOK。初日から英語のシャワーを浴びます。'},
+  {n:'2',t:'ゲームで話す',    d:'Minecraftのミッションを通じて、聞く・話すを楽しく反復します。'},
+  {n:'3',t:'仲間とつながる',  d:'フリータイムとコミュニティで、英語を使う量が一気に増えます。'},
+  {n:'4',t:'沖縄で会う',      d:'半年後、キャンプでリアルに再会。「世界に友達がいる」を実感します。'}
+];
+document.getElementById('stepRow').innerHTML=steps.map(s=>`
+  <div class="step reveal"><span class="stno">${s.n}</span><div><h3>${s.t}</h3><p>${s.d}</p></div></div>`).join('');
+
+/* ---- FAQ ---- */
+const faqs=[
+  {q:'Minecraftは別途購入が必要ですか？',a:'（要確認）必要な場合はバージョンや購入方法をご案内します。体験時に必要なものは事前にお伝えするのでご安心ください。'},
+  {q:'英語が全くわからない子でも大丈夫ですか？',a:'大丈夫です。ゲームという「共通言語」から入るので、英語がゼロでも自然と口から出るようになります。レベルに合わせてコーチがサポートします。'},
+  {q:'どんな機材・環境が必要ですか？',a:'（要確認）PCまたはタブレット、インターネット環境、マイクがあれば参加できます。推奨スペックは体験申込後にご案内します。'},
+  {q:'途中でコースの変更・退会はできますか？',a:'（要確認）はい、月単位でコース変更・退会が可能です。無理な引き止めは一切いたしません。'},
+  {q:'沖縄キャンプは参加必須ですか？費用はかかりますか？',a:'（要確認）キャンプは希望制です。参加費用の有無・内訳はこちらに明記します。参加しなくても通常の学習は続けられます。'},
+  {q:'送り迎えは本当に不要ですか？',a:'はい。オンライン完結なので、ご自宅から参加できます。保護者さまの送り迎えの負担はありません。'}
+];
+document.getElementById('faqList').innerHTML=faqs.map(f=>`
+  <details><summary>${f.q}</summary><div class="body">${f.a}</div></details>`).join('');
+
+/* ---- reveal ---- */
+const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
