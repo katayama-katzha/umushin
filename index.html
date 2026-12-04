@@ -169,9 +169,10 @@ header.scrolled{border-bottom-color:var(--line);box-shadow:0 4px 18px -8px rgba(
 .recommendation-label{display:inline-block;margin-bottom:16px;padding:5px 12px;border-radius:999px;background:var(--green-l);color:var(--green-d);font-size:.75rem;font-weight:700}
 .recommendation-title{font-size:1.5rem;line-height:1.6;letter-spacing:.01em}
 .recommendation-text{margin-top:16px;color:#3c4552;font-size:.9rem;line-height:2}
-.recommendation-author{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);line-height:1.6}
+.recommendation-author{display:grid;grid-template-columns:minmax(0,1fr) min(44%,176px);column-gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line);line-height:1.6}
 .recommendation-author span{display:block;color:var(--sub);font-size:.78rem}
 .recommendation-author b{display:block;margin-top:4px;font-size:1.13rem;font-weight:700;letter-spacing:.06em}
+.recommendation-author img{grid-column:2;grid-row:1 / 3;align-self:center;width:100%;height:auto}
 @media(min-width:768px){
   .recommendation-card{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
   .recommendation-photo{aspect-ratio:auto;min-height:380px}
@@ -545,7 +546,11 @@ footer{background:#101722;color:#9fadbe;padding:40px 0 108px;font-size:.82rem}
           <h2 class="recommendation-title" id="recommendationTitle">「面白い」から、世界は広がる。</h2>
           <p class="recommendation-text">ゲームをきっかけに、英語を使い、仲間とつながる。オンラインで学び、沖縄で実際に会う。NGCは、子どもたちの「やってみたい」を広げる、新しい学びの場です。こうした挑戦を応援しています。</p>
         </blockquote>
-        <p class="recommendation-author"><span>面白法人カヤック</span><b>柳澤大輔</b></p>
+        <p class="recommendation-author">
+          <span>面白法人カヤック</span>
+          <b>柳澤大輔</b>
+          <img src="images/kayac-logo.jpg" alt="" width="440" height="120" loading="lazy" decoding="async">
+        </p>
       </div>
     </div>
   </div>
